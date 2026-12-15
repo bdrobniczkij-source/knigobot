@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Книжный стол · Справочная библиотеки</title>
+  <link rel="icon" href="/assets/book.svg">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="/assets/book.svg" width="38" height="38" alt="">Книжный стол</div>
+    <nav aria-label="Инструменты">
+      <a href="/docs" target="_blank" rel="noopener"><span>Справочник </span>API ↗︎</a>
+      <button type="button" class="link" id="logout" hidden>Выйти</button>
+    </nav>
+  </header>
+  <main id="entry">
+    <section class="intro">
+      <p class="eyebrow">Учебная библиотека</p>
+      <h1>Спросите у<br> <em>библиотеки.</em></h1>
+      <p class="lead">Когда вернуть книгу, как получить билет и в какие часы прийти — подскажет помощник читателя.</p>
+      <div class="shelf" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </section>
+    <section class="card auth">
+      <h2 id="form-title">Вход в справочную</h2>
+      <div class="switch" role="group" aria-label="Учётная запись">
+        <button id="login-tab" aria-pressed="true">Вход</button>
+        <button id="reg-tab" aria-pressed="false">Регистрация</button>
+      </div>
+      <form id="auth-form">
+        <label for="username">Имя пользователя</label>
+        <input id="username" required minlength="3" maxlength="32" autocomplete="username"
+               placeholder="Например, reader" pattern="[a-zA-Zа-яА-ЯёЁ0-9_]+"
+               title="От 3 до 32 букв, цифр или знаков подчёркивания">
+        <label for="password">Пароль</label>
+        <input id="password" required type="password" minlength="8" maxlength="128"
+               autocomplete="current-password" placeholder="От 8 символов">
+        <p class="err" role="alert" id="auth-error"></p>
+        <button class="primary" id="submit-auth">Войти →</button>
+      </form>
+    </section>
+  </main>
+  <main id="workspace" hidden>
+    <aside>
+      <div class="side-head">
+        <div>
+          <p class="eyebrow" id="reader"></p>
+          <h2>Мои диалоги</h2>
+        </div>
+        <button class="outline" type="button" id="new-session">＋ Новый диалог</button>
+      </div>
+      <div id="session-list" role="group" aria-label="Список диалогов"></div>
+    </aside>
+    <section class="card chat" aria-labelledby="chat-title">
+      <div class="chat-head">
+        <div>
+          <p class="eyebrow">Помощник читателя</p>
+          <h1 id="chat-title">Справочная</h1>
+        </div>
+        <div class="actions">
+          <button type="button" id="font-size" aria-label="Крупный текст сообщений"
+                  aria-pressed="false" title="Крупный текст сообщений">Аа</button>
+          <button type="button" id="clear" disabled>Очистить чат</button>
+        </div>
+      </div>
+      <div class="thread" id="thread" tabindex="0" role="region" aria-label="Переписка">
+        <div id="welcome">
+          <img src="/assets/book.svg" width="52" height="52" alt="">
+          <h2>О чём хотите спросить?</h2>
+          <p>Выберите вопрос или напишите свой.</p>
+          <div id="suggestions">
+            <button>Как продлить книгу?</button>
+            <button>Когда открыта библиотека?</button>
+            <button>Как получить билет?</button>
+          </div>
+        </div>
+        <div id="messages" role="log" aria-live="polite"></div>
+        <div id="typing" role="status" hidden>Бот печатает<span aria-hidden="true"></span></div>
+      </div>
+      <div class="composer">
+        <p class="err" role="alert" id="chat-error"></p>
+        <form id="message-form">
+          <label for="message" class="sr">Сообщение</label>
+          <input id="message" required maxlength="2000" autocomplete="off" placeholder="Ваш вопрос…" aria-describedby="chat-error">
+          <button class="primary" id="send">Отправить <span aria-hidden="true">↑</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <dialog id="confirmation" aria-labelledby="confirm-title" aria-describedby="confirm-note">
+    <h2 id="confirm-title">Очистить чат?</h2>
+    <p id="confirm-note">Все сообщения в этом диалоге будут удалены без возможности восстановления. Другие диалоги сохранятся.</p>
+    <form method="dialog">
+      <button class="outline" value="cancel" autofocus>Отмена</button>
+      <button class="primary" value="clear">Удалить сообщения</button>
+    </form>
+  </dialog>
+</body>
+</html>
